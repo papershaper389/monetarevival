@@ -1,0 +1,28 @@
+# Azure DevOps Pipeline: deployt MoRe (PWA) auf Azure Static Web Apps.
+# Einmalige Einrichtung in Azure DevOps:
+#  1. Pipelines → New pipeline → GitHub → Repo papershaper389/monetarevival → "Existing Azure Pipelines YAML file" → /azure-pipelines.yml
+#  2. Variables → "deployment_token" anlegen (als Secret). Wert: Azure-Portal → Static Web App → "Manage deployment token".
+#  3. Danach den GitHub-Actions-Workflow unter .github/workflows/ löschen, sonst deployen beide.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    submodules: true
+
+  - task: AzureStaticWebApp@0
+    displayName: Deploy MoRe auf Azure Static Web Apps
+    inputs:
+      app_location: '/'
+      api_location: ''
+      output_location: ''
+      skip_app_build: true
+      azure_static_web_apps_api_token: $(deployment_token)
