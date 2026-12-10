@@ -1,8 +1,8 @@
-// Feldcheck Service Worker
+// MoRe Service Worker
 // Bei jeder Änderung an App-Dateien VERSION hochzählen, damit Geräte die neue Version laden.
-const VERSION = 'v1.3.0';
-const APP_CACHE = `feldcheck-app-${VERSION}`;
-const RUNTIME_CACHE = 'feldcheck-runtime';
+const VERSION = 'v1.4.0';
+const APP_CACHE = `more-app-${VERSION}`;
+const RUNTIME_CACHE = 'more-runtime';
 
 const APP_SHELL = [
   './',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys
-        .filter((k) => k.startsWith('feldcheck-app-') && k !== APP_CACHE)
+        .filter((k) => (k.startsWith('more-app-') && k !== APP_CACHE) || k.startsWith('feldcheck-'))
         .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
