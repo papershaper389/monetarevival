@@ -1,4 +1,6 @@
-# Feldcheck
+# MoRe
+
+*MoRe* steht für **Mo**neta **Re**born (vormals „Feldcheck“).
 
 Prototyp einer Inspektions-App für Anlagen im Feld (PV, Wind, Umspannwerk, Batteriespeicher). Die App ist eine **Progressive Web App (PWA)**: Sie läuft im Browser, lässt sich auf dem Home-Bildschirm installieren und funktioniert danach auch offline.
 

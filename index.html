@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feldcheck</title>
+<title>MoRe</title>
 <meta name="description" content="Capture inspections, issues and actions in the field, even offline.">
 <meta name="theme-color" content="#0e3a46">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Feldcheck">
+<meta name="apple-mobile-web-app-title" content="MoRe">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -150,7 +150,7 @@ textarea.in{min-height:96px;resize:vertical}
 <body>
 <div class="wrap">
   <div class="side">
-    <h1>Feldcheck: inspection app prototype</h1>
+    <h1>MoRe: inspection app prototype</h1>
     <p>Prototype with the core features of an inspection app. Installable as a PWA and usable offline.</p>
     <ul>
       <li><b>Inspections</b> from templates with pages, Yes/No/N/A, notes, photos, follow-up actions, live score, signature, report</li>
@@ -244,10 +244,10 @@ function seed(){
  return {v:5,sites,assets,ins,issues,actions,n:{I:iN,IS:isN,AC:aN}};
 }
 let S;
-try{S=JSON.parse(localStorage.getItem('feldcheck.v1'))}catch(e){}
+try{S=JSON.parse(localStorage.getItem('more.v1')||localStorage.getItem('feldcheck.v1'))}catch(e){}
 if(!S||S.v!==5)S=seed();
 let warned=false;
-const save=()=>{try{localStorage.setItem('feldcheck.v1',JSON.stringify(S))}catch(e){if(!warned){warned=true;toast('Storage full: photos kept until reload only')}}};
+const save=()=>{try{localStorage.setItem('more.v1',JSON.stringify(S))}catch(e){if(!warned){warned=true;toast('Storage full: photos kept until reload only')}}};
 
 const U={tab:'start',stack:[],sheet:null,dlg:null,iseg:'list',ist:'all',site:'',aseg:'mine',isf:'open',page:0,miss:[],draft:null,idraft:null,itab:'ov',atab:'open',q:''};
 const site=id=>S.sites.find(s=>s.id===id);
@@ -579,7 +579,7 @@ let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(U.tab==='more'&&!top())render()});
-window.addEventListener('appinstalled',()=>{installEvt=null;toast('Feldcheck installed');render()});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('MoRe installed');render()});
 H.install=async()=>{if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null;render()}else{U.dlg='ios';render()}};
 H.update=()=>{waitingSW?.postMessage('SKIP_WAITING')};
 let waitingSW=null;
